@@ -23,6 +23,7 @@ from rocketpy.stochastic import (
     StochasticAirBrakes,
     StochasticEnvironment,
     StochasticFlight,
+    StochasticGenericMotor,
     StochasticParachute,
     StochasticRocket,
     StochasticSolidMotor,
@@ -93,7 +94,7 @@ class FlightSimulation:
     motor: GenericMotor
     airbrake_objects: list[AirBrakes]
     stochastic_environment: StochasticEnvironment
-    stochastic_motor: StochasticSolidMotor
+    stochastic_motor: StochasticGenericMotor
     stochastic_rocket: StochasticRocket
     stochastic_flight: StochasticFlight
     stochastic_parachutes: list[StochasticParachute]
@@ -284,13 +285,9 @@ class FlightSimulation:
         logger.info(f"FlightSimulation: ROCKET COM WITH MOTOR is {center_of_mass}")
 
         # Add motor to rocket
-        match motor_config.motor_type:  # type: ignore
-            case MotorType.SOLID:
-                self.rocket.add_motor(self.motor, position=self.config.motor_position)  # type: ignore
-                if config.enable_monte_carlo_simulation:  # type: ignore
-                    self.stochastic_rocket.add_motor(self.stochastic_motor)
-            case _:
-                raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
+        self.rocket.add_motor(self.motor, position=self.config.motor_position)  # type: ignore
+        if config.enable_monte_carlo_simulation:  # type: ignore
+            self.stochastic_rocket.add_motor(self.stochastic_motor)
 
         # Add rail guides
         self.rocket.set_rail_buttons(
