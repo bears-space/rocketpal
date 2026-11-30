@@ -11,11 +11,16 @@ from rocketpy import (
     AirBrakes,
     Environment,
     Flight,
+    MonteCarlo,
+    Rocket,
+)
+from rocketpy.motors import (
+    CylindricalTank,
+    Fluid,
     GenericMotor,
     HybridMotor,
     LiquidMotor,
-    MonteCarlo,
-    Rocket,
+    MassFlowRateBasedTank,
     SolidMotor,
 )
 from rocketpy.simulation.flight_data_exporter import FlightDataExporter
@@ -182,6 +187,57 @@ class FlightSimulation:
                         total_impulse=motor_config.total_impulse_standard_deviation_factor  # type: ignore
                         * self.motor.total_impulse,
                     )
+            case MotorType.HYBRID:
+                # Define the fluids
+                oxidizer_liquid = Fluid(
+                    name="oxidizer_l",
+                    density=motor_config.oxidizer_liquid_density,  # type: ignore
+                )
+                oxidizer_gas = Fluid(
+                    name="oxidizer_g",
+                    density=motor_config.oxidizer_gas_density,  # type: ignore
+                )
+
+                # Define tank geometry
+                tank_shape = CylindricalTank(
+                    motor_config.oxidizer_tank_radius,  # type: ignore
+                    motor_config.oxidizer_tank_height,  # type: ignore
+                )
+
+                oxidizer_tank = MassFlowRateBasedTank(
+                    name="oxidizer_tank",
+                    geometry=tank_shape,
+                    flux_time=motor_config.oxidizer_flux_time,  # type: ignore
+                    initial_liquid_mass=motor_config.oxidizer_liquid_mass,  # type: ignore
+                    initial_gas_mass=motor_config.oxidizer_gas_mass,  # type: ignore
+                    liquid_mass_flow_rate_in=0,
+                    liquid_mass_flow_rate_out=motor_config.oxidizer_liquid_mass_flow_rate,  # type: ignore
+                    gas_mass_flow_rate_in=0,
+                    gas_mass_flow_rate_out=motor_config.oxidizer_gas_mass_flow_rate,  # type: ignore
+                    liquid=oxidizer_liquid,
+                    gas=oxidizer_gas,
+                )
+                self.motor = HybridMotor(
+                    thrust_source=str(thrust_curve_file_path),
+                    dry_mass=motor_config.dry_mass,  # type: ignore
+                    dry_inertia=motor_config.dry_inertia,  # type: ignore
+                    nozzle_radius=motor_config.nozzle_radius,  # type: ignore
+                    grain_number=motor_config.grain_number,  # type: ignore
+                    grain_density=motor_config.grain_density,  # type: ignore
+                    grain_outer_radius=motor_config.grain_outer_radius,  # type: ignore
+                    grain_initial_inner_radius=motor_config.grain_initial_inner_radius,  # type: ignore
+                    grain_initial_height=motor_config.grain_initial_height,  # type: ignore
+                    grain_separation=motor_config.grain_separation,  # type: ignore
+                    grains_center_of_mass_position=motor_config.grains_center_of_mass_position,  # type: ignore
+                    center_of_dry_mass_position=motor_config.center_of_dry_mass_position,  # type: ignore
+                    burn_time=motor_config.burn_time,  # type: ignore
+                    throat_radius=motor_config.throat_radius,  # type: ignore
+                    coordinate_system_orientation="nozzle_to_combustion_chamber",
+                )
+                self.motor.add_tank(  # type: ignore
+                    tank=oxidizer_tank,
+                    position=motor_config.oxidizer_tank_position,  # type: ignore
+                )
             case _:
                 raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 
@@ -252,6 +308,11 @@ class FlightSimulation:
                     mass=motor_config.dry_mass + motor_config.prop_mass,  # type: ignore
                     center_of_mass=self.config.motor_position  # type: ignore
                     + motor_config.center_of_dry_mass_position,  # type: ignore
+                )
+            case MotorType.HYBRID:
+                # TODO create virtual part of hybrid motor for center of mass calculation
+                logger.warning(
+                    f"FlightSimulation: TODO rocket center of mass calculation doesn't consider hybrid motor yet! (missing implementation)"
                 )
             case _:
                 raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
