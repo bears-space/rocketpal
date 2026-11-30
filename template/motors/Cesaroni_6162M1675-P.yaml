@@ -1,6 +1,6 @@
 id: Cesaroni_6162M1675-P
 motor_type: solid
-engine_filename: Cesaroni_6162M1675-P.eng
+thrust_curve_filename: Cesaroni_6162M1675-P.eng
 dry_mass: 2.204
 dry_inertia: [0,0,0]
 nozzle_radius: 0.033

@@ -311,7 +311,9 @@ def load_configs_and_run_simulation(config_folder: Path, output_folder: Path) ->
     sim: FlightSimulation = FlightSimulation(
         config=config,
         output_folder=output_folder,
-        motor_file_path=config_folder / MOTOR_FOLDERNAME / motor_config.engine_filename,  # type: ignore
+        thrust_curve_file_path=config_folder
+        / MOTOR_FOLDERNAME
+        / motor_config.thrust_curve_filename,  # type: ignore
         motor_config=motor_config,
         parachutes=parachutes,
         airbrakes=airbrakes,

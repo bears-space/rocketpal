@@ -17,6 +17,7 @@ class MotorConfig(LibraryEntry):
         self.extend_field_links(
             [
                 ("motor_type", MotorType),
+                ("thrust_curve_filename", str),
             ]
         )
         super().__init__(data)
@@ -27,5 +28,6 @@ class MotorConfig(LibraryEntry):
             {
                 "id": id,
                 "motor_type": "solid",
+                "thrust_curve_filename": "Cesaroni_6800M3700-P.eng",
             }
         )

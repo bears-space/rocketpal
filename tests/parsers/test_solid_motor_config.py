@@ -8,7 +8,7 @@ def test_serialize():
     serialized = {
         "id": "example",
         "motor_type": "solid",
-        "engine_filename": "Cesaroni_6800M3700-P.eng",
+        "thrust_curve_filename": "Cesaroni_6800M3700-P.eng",
         "dry_mass": 2.760,
         "dry_inertia": [0.0, 0.0, 0.0],
         "nozzle_radius": 33.0,

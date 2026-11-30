@@ -10,7 +10,6 @@ class SolidMotorConfig(MotorConfig):
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
             [
-                ("engine_filename", str),
                 ("dry_mass", float),
                 ("dry_inertia", list),
                 ("nozzle_radius", float),
@@ -57,7 +56,7 @@ class SolidMotorConfig(MotorConfig):
             {
                 "id": id,
                 "motor_type": "solid",
-                "engine_filename": "Cesaroni_6800M3700-P.eng",
+                "thrust_curve_filename": "Cesaroni_6800M3700-P.eng",
                 "dry_mass": 2.760,
                 "dry_inertia": [0.0, 0.0, 0.0],
                 "nozzle_radius": 0.033,

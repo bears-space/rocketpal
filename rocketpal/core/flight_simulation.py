@@ -88,7 +88,7 @@ class FlightSimulation:
         self,
         config: SimulationConfig,
         output_folder: Path,
-        motor_file_path: Path,
+        thrust_curve_file_path: Path,
         motor_config: MotorConfig,
         parachutes: list[ParachuteConfig],
         airbrakes: list[AirbrakeConfig],
@@ -159,7 +159,7 @@ class FlightSimulation:
         match motor_config.motor_type:  # type: ignore
             case MotorType.SOLID:
                 self.motor = SolidMotor(
-                    thrust_source=str(motor_file_path),
+                    thrust_source=str(thrust_curve_file_path),
                     dry_mass=motor_config.dry_mass,  # type: ignore
                     dry_inertia=motor_config.dry_inertia,  # type: ignore
                     nozzle_radius=motor_config.nozzle_radius,  # type: ignore
