@@ -256,6 +256,18 @@ class FlightSimulation:
         logger.info(
             f"FlightSimulation: ROCKET COM WITHOUT MOTOR is {(0.0, 0.0, float(center_of_mass_without_motor))}"
         )
+        motor_part: Part
+        match motor_type:
+            case MotorType.SOLID:
+                motor_part = Part(
+                    name="motor",
+                    mass=motor_config.dry_mass + motor_config.prop_mass,  # type: ignore
+                    center_of_mass=self.config.motor_position  # type: ignore
+                    + motor_config.center_of_dry_mass_position,  # type: ignore
+                )
+            case _:
+                raise ValueError(f"Unsupported motor type {motor_type}!")
+
         center_of_mass = tuple(
             float(component)
             for component in calculate_center_of_mass(
@@ -265,12 +277,7 @@ class FlightSimulation:
                         mass=rocket_mass_without_motor,
                         center_of_mass=center_of_mass_without_motor,
                     ),
-                    Part(
-                        name="motor",
-                        mass=motor_config.dry_mass + motor_config.prop_mass,  # type: ignore
-                        center_of_mass=self.config.motor_position  # type: ignore
-                        + motor_config.center_of_dry_mass_position,  # type: ignore
-                    ),
+                    motor_part,
                 ]
             )
         )
