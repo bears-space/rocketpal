@@ -84,25 +84,6 @@ def wind_speed_and_direction_to_east_and_north(
 
 
 class FlightSimulation:
-    # Configs
-    config: SimulationConfig
-
-    # Simulation stuff
-    rocket: Rocket
-    flight: Flight
-    environment: Environment
-    motor: GenericMotor
-    airbrake_objects: list[AirBrakes]
-    stochastic_environment: StochasticEnvironment
-    stochastic_motor: StochasticGenericMotor
-    stochastic_rocket: StochasticRocket
-    stochastic_flight: StochasticFlight
-    stochastic_parachutes: list[StochasticParachute]
-    stochastic_airbrakes: list[StochasticAirBrakes]
-
-    # Folders
-    output_folder: Path
-
     def __init__(
         self,
         config: SimulationConfig,
@@ -120,16 +101,20 @@ class FlightSimulation:
         weather_config: WeatherConfig,
     ) -> None:
         # Store configs / folders
-        self.config = config
-        self.output_folder = output_folder
+        self.config: SimulationConfig = config
+        self.output_folder: Path = output_folder
+
+        # Define some variable types
+        self.flight: Flight
 
         # Setup environment
-        self.environment = Environment(
+        self.environment: Environment = Environment(
             latitude=launch_location.latitude,  # type: ignore
             longitude=launch_location.longitude,  # type: ignore
             elevation=launch_location.elevation,  # type: ignore
         )
         self.environment.set_date(config.launch_date)
+        self.stochastic_environment: StochasticEnvironment
         if config.use_weather_forecast_instead_of_config:  # type: ignore
             self.environment.set_atmospheric_model(type="Forecast", file="GFS")
             if config.enable_monte_carlo_simulation:  # type: ignore
@@ -169,6 +154,8 @@ class FlightSimulation:
                 )
 
         # Setup motor
+        self.motor: GenericMotor
+        self.stochastic_motor: StochasticGenericMotor
         match motor_config.motor_type:  # type: ignore
             case MotorType.SOLID:
                 self.motor = SolidMotor(
@@ -219,7 +206,7 @@ class FlightSimulation:
         logger.info(
             f"FlightSimulation: rocket mass (without motor + motor drymass + motor propmass) is {rocket_mass_without_motor + motor_config.dry_mass + motor_config.prop_mass}kg"  # type: ignore
         )
-        self.rocket = Rocket(
+        self.rocket: Rocket = Rocket(
             radius=config.diameter_in_m / 2.0,  # type: ignore
             mass=rocket_mass_without_motor,
             inertia=(
@@ -233,7 +220,7 @@ class FlightSimulation:
             coordinate_system_orientation="tail_to_nose",
         )
         if config.enable_monte_carlo_simulation:  # type: ignore
-            self.stochastic_rocket = StochasticRocket(
+            self.stochastic_rocket: StochasticRocket = StochasticRocket(
                 rocket=self.rocket,
                 mass=self.config.mass_standard_deviation_factor  # type: ignore
                 * rocket_mass_without_motor,
@@ -325,7 +312,7 @@ class FlightSimulation:
         )
 
         # Add parachutes
-        self.stochastic_parachutes = []
+        self.stochastic_parachutes: list[StochasticParachute] = []
         for parachute in parachutes:
             parachute_object = self.rocket.add_parachute(
                 name=parachute.id,  # type: ignore
@@ -351,8 +338,8 @@ class FlightSimulation:
                 self.stochastic_rocket.add_parachute(stochastic_parachute)
 
         # Add airbrakes
-        self.airbrake_objects = []
-        self.stochastic_airbrakes = []
+        self.airbrake_objects: list[AirBrakes] = []
+        self.stochastic_airbrakes: list[StochasticAirBrakes] = []
         for airbrake in airbrakes:
             # Create an airbrake controller function where the environment is pre-filled
             airbrake_controller_function = partial(
@@ -411,7 +398,7 @@ class FlightSimulation:
 
         # Run the monte carlo (stochastic) simulation
         if self.config.enable_monte_carlo_simulation:  # type: ignore
-            self.stochastic_flight = StochasticFlight(
+            self.stochastic_flight: StochasticFlight = StochasticFlight(
                 flight=self.flight,
                 inclination=self.config.inclination_standard_deviation_degrees,  # type: ignore
                 heading=self.config.heading_standard_deviation_degrees,  # type: ignore
