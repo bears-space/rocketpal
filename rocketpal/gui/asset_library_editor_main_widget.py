@@ -23,12 +23,10 @@ from rocketpal.gui.location_library_editor_widget import (
 
 
 class AssetLibraryEditorMainWidget(CloseableWindowWidget):
-    location_library_editor_widget: LocationLibraryEditorWidget | None
-
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
 
-        self.location_library_editor_widget = None
+        self.location_library_editor_widget: LocationLibraryEditorWidget | None = None
 
         self.layout = QVBoxLayout(self)
 

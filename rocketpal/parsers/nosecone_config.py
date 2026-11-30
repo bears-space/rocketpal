@@ -5,9 +5,6 @@ from rocketpal.core.library_entry import LibraryEntry
 
 
 class NoseconeConfig(LibraryEntry):
-    power_if_using_powerseries_kind: float | None
-    base_radius: float | None
-
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
             [
@@ -20,9 +17,11 @@ class NoseconeConfig(LibraryEntry):
         super().__init__(data)
 
         # Load nose cone data
-        self.power_if_using_powerseries_kind = data["power_if_using_powerseries_kind"]
+        self.power_if_using_powerseries_kind: float | None = data[
+            "power_if_using_powerseries_kind"
+        ]
         assert type(self.power_if_using_powerseries_kind) in [float, type(None)]
-        self.base_radius = data["base_radius"]
+        self.base_radius: float | None = data["base_radius"]
         assert type(self.base_radius) in [float, type(None)]
 
     @classmethod

@@ -7,8 +7,6 @@ from rocketpal.core.library_entry import LibraryEntry
 
 
 class SimulationConfig(LibraryEntry):
-    launch_date: datetime
-
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
             [
@@ -88,7 +86,7 @@ class SimulationConfig(LibraryEntry):
         )
         super().__init__(data)
 
-        self.launch_date = datetime.strptime(
+        self.launch_date: datetime = datetime.strptime(
             str(data["launch_date_utc"]), "%Y-%m-%d_%H-%M-%S"
         ).replace(tzinfo=UTC)
 

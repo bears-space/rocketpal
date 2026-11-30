@@ -5,10 +5,6 @@ from rocketpal.core.library_entry import LibraryEntry
 
 
 class FinsConfig(LibraryEntry):
-    sweep_length: float | None
-    sweep_angle: float | None
-    radius: float | None
-
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
             [
@@ -22,11 +18,11 @@ class FinsConfig(LibraryEntry):
         )
         super().__init__(data)
 
-        self.sweep_length = data["sweep_length"]
+        self.sweep_length: float | None = data["sweep_length"]
         assert type(self.sweep_length) in [float, type(None)]
-        self.sweep_angle = data["sweep_angle"]
+        self.sweep_angle: float | None = data["sweep_angle"]
         assert type(self.sweep_angle) in [float, type(None)]
-        self.radius = data["radius"]
+        self.radius: float | None = data["radius"]
         assert type(self.radius) in [float, type(None)]
 
     @classmethod

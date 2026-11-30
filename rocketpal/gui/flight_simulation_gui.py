@@ -36,14 +36,13 @@ from rocketpal.simulation import (
 
 
 class FlightSimulationGUI(CloseableWindowWidget):
-    current_selection: str | None
-    asset_library_editor_main_widget: AssetLibraryEditorMainWidget | None
-
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
 
-        self.current_selection = None
-        self.asset_library_editor_main_widget = None
+        self.current_selection: str | None = None
+        self.asset_library_editor_main_widget: AssetLibraryEditorMainWidget | None = (
+            None
+        )
 
         self.layout = QVBoxLayout(self)
 

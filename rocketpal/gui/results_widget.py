@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QWidget
 
 
 class ResultsWidget(QWidget):
-    close_pressed = Signal()
-
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
+
+        self.close_pressed = Signal()

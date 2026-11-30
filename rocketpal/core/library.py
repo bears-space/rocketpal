@@ -11,12 +11,9 @@ from rocketpal.core.library_entry import LibraryEntry
 
 
 class Library(ABC):
-    entries: dict[str, LibraryEntry]
-    library_folder: Path
-
     def __init__(self, library_folder: Path) -> None:
-        self.entries = {}
-        self.library_folder = library_folder
+        self.entries: dict[str, LibraryEntry] = {}
+        self.library_folder: Path = library_folder
         self.reload()
 
     def reload(self) -> None:

@@ -5,8 +5,6 @@ from rocketpal.core.library_entry import LibraryEntry
 
 
 class ParachuteConfig(LibraryEntry):
-    ejection_altitude: str | float  # in meters or "apogee"
-
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
             [
@@ -27,6 +25,7 @@ class ParachuteConfig(LibraryEntry):
 
         # Load ejection altitude data
         ejection_at_apogee = bool(data["ejection_at_apogee"])
+        self.ejection_altitude: str | float  # in meters or "apogee"
         if ejection_at_apogee:
             self.ejection_altitude = "apogee"
         else:

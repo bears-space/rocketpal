@@ -14,9 +14,6 @@ from rocketpal.utilities.airbrake_controllers import (
 
 
 class AirbrakeConfig(LibraryEntry):
-    controller_function: t.Callable
-    drag_curve_filepath: Path
-
     def __init__(self, data: dict, airbrake_folder: Path) -> None:
         self.extend_field_links(
             [
@@ -28,6 +25,7 @@ class AirbrakeConfig(LibraryEntry):
         )
         super().__init__(data)
 
+        self.controller_function: t.Callable
         match self.controller_function_name:  # type: ignore
             case "disabled_controller":
                 self.controller_function = disabled_controller
@@ -40,7 +38,7 @@ class AirbrakeConfig(LibraryEntry):
             case _:
                 raise NotImplementedError
 
-        self.drag_curve_filepath = airbrake_folder / str(data["drag_curve_file"])
+        self.drag_curve_filepath: Path = airbrake_folder / str(data["drag_curve_file"])
 
     @classmethod
     def new_default(cls, id: str) -> AirbrakeConfig:

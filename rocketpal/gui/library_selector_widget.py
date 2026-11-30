@@ -22,12 +22,6 @@ from PySide6.QtWidgets import (
 
 
 class LibrarySelectorWidget(QWidget):
-    button_new_pressed = Signal()
-    button_delete_pressed = Signal()
-    selection_list_refreshed = Signal(bool)
-    selection_list: QListWidget
-    get_selectable_config_folders: Callable[[], set[Path]] | None
-
     def __init__(
         self,
         parent: QWidget | None = None,
@@ -35,7 +29,13 @@ class LibrarySelectorWidget(QWidget):
     ):
         super().__init__(parent)
 
-        self.get_selectable_config_folders = get_selectable_config_folders
+        self.button_new_pressed = Signal()
+        self.button_delete_pressed = Signal()
+        self.selection_list_refreshed = Signal(bool)
+
+        self.get_selectable_config_folders: Callable[[], set[Path]] | None = (
+            get_selectable_config_folders
+        )
 
         self.layout = QVBoxLayout(self)
 

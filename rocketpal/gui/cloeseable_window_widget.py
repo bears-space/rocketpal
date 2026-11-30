@@ -8,12 +8,10 @@ from PySide6.QtWidgets import QWidget
 
 
 class CloseableWindowWidget(QWidget):
-    close_pressed = Signal(t.Any)  # type: ignore
-    _children_to_close: list[CloseableWindowWidget]
-
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        self._children_to_close = []
+        self.close_pressed = Signal(t.Any)  # type: ignore
+        self._children_to_close: list[CloseableWindowWidget] = []
 
     def closeEvent(self, event):
         # Close children
@@ -21,14 +19,14 @@ class CloseableWindowWidget(QWidget):
             child.close()
 
         # Tell possible parents that we are about to close this window
-        self.close_pressed.emit(self)
+        self.close_pressed.emit(self)  # type: ignore
 
         # Close this window
         event.accept()
 
     def add_child_to_close(self, child: CloseableWindowWidget):
         self._children_to_close.append(child)
-        child.close_pressed.connect(self._child_close_pressed)
+        child.close_pressed.connect(self._child_close_pressed)  # type: ignore
         self.setDisabled(True)
 
     def _child_close_pressed(self, child):
