@@ -23,11 +23,11 @@ from rocketpal.core.weather_library import WeatherLibrary
 from rocketpal.parsers.airbrake_config import AirbrakeConfig
 from rocketpal.parsers.fins_config import FinsConfig
 from rocketpal.parsers.location_config import LocationConfig
+from rocketpal.parsers.motor_config import MotorConfig
 from rocketpal.parsers.nosecone_config import NoseconeConfig
 from rocketpal.parsers.parachute_config import ParachuteConfig
 from rocketpal.parsers.rail_button_config import RailButtonConfig
 from rocketpal.parsers.simulation_config import SimulationConfig
-from rocketpal.parsers.solid_motor_config import SolidMotorConfig
 from rocketpal.parsers.weather_config import WeatherConfig
 
 logger = logging.getLogger(__name__)
@@ -80,12 +80,10 @@ def _ensure_config_files_exist(config_folder: Path) -> bool:
     return True
 
 
-def _load_motor_from_library(
-    config_folder: Path, motor_id: str
-) -> SolidMotorConfig | None:
+def _load_motor_from_library(config_folder: Path, motor_id: str) -> MotorConfig | None:
     motor_library: MotorLibrary = MotorLibrary(config_folder / MOTOR_FOLDERNAME)
     motor = motor_library.get(motor_id)
-    assert isinstance(motor, SolidMotorConfig) or motor is None
+    assert isinstance(motor, MotorConfig) or motor is None
     return motor
 
 
@@ -295,7 +293,7 @@ def load_configs_and_run_simulation(config_folder: Path, output_folder: Path) ->
         )
         sys.exit(1)  # General error
     else:
-        logger.info(f"Using SolidMotorConfig with id '{motor_config.id}'")  # type: ignore
+        logger.info(f"Using MotorConfig with id '{motor_config.id}'")  # type: ignore
 
     parachutes = _load_parachutes_from_library(config_folder, config.parachute_ids)  # type: ignore
 
