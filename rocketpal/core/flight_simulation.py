@@ -45,11 +45,11 @@ from rocketpal.hacks.matplotlib_hacks import (
 from rocketpal.parsers.airbrake_config import AirbrakeConfig
 from rocketpal.parsers.fins_config import FinsConfig
 from rocketpal.parsers.location_config import LocationConfig
-from rocketpal.parsers.motor_config import MotorConfig
 from rocketpal.parsers.nosecone_config import NoseconeConfig
 from rocketpal.parsers.parachute_config import ParachuteConfig
 from rocketpal.parsers.rail_button_config import RailButtonConfig
 from rocketpal.parsers.simulation_config import SimulationConfig
+from rocketpal.parsers.solid_motor_config import SolidMotorConfig
 from rocketpal.parsers.weather_config import WeatherConfig
 from rocketpal.utilities.config_calc import calculate_center_of_mass
 
@@ -114,7 +114,7 @@ class FlightSimulation:
         config: SimulationConfig,
         output_folder: Path,
         motor_file_path: Path,
-        motor_config: MotorConfig,
+        motor_config: SolidMotorConfig,
         parachutes: list[ParachuteConfig],
         airbrakes: list[AirbrakeConfig],
         rail_button_config: RailButtonConfig,

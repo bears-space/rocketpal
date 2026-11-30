@@ -1,7 +1,7 @@
 # Copyright (C) 2023-2026  BEARS e.V. and contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-from rocketpal.parsers.motor_config import MotorConfig
+from rocketpal.parsers.solid_motor_config import SolidMotorConfig
 
 
 def test_serialize():
@@ -22,5 +22,5 @@ def test_serialize():
         "nozzle_position": 0.0,
         "total_impulse_standard_deviation_factor": 0.1,
     }
-    motor_config = MotorConfig(serialized)
+    motor_config = SolidMotorConfig(serialized)
     assert motor_config.serialize() == serialized

@@ -5,7 +5,7 @@ from rocketpal.core.library_entry import LibraryEntry
 from rocketpal.utilities.config_calc import grainCom, grainDensity
 
 
-class MotorConfig(LibraryEntry):
+class SolidMotorConfig(LibraryEntry):
     # Propellant parameters
     prop_mass: float  # in kg
 
@@ -57,7 +57,7 @@ class MotorConfig(LibraryEntry):
 
     @classmethod
     def new_default(cls, id: str) -> LibraryEntry:
-        return MotorConfig(
+        return SolidMotorConfig(
             {
                 "id": id,
                 "engine_filename": "Cesaroni_6800M3700-P.eng",
