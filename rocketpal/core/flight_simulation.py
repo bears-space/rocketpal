@@ -8,7 +8,17 @@ from enum import IntEnum
 from functools import partial
 from pathlib import Path
 
-from rocketpy import AirBrakes, Environment, Flight, MonteCarlo, Rocket, SolidMotor
+from rocketpy import (
+    AirBrakes,
+    Environment,
+    Flight,
+    GenericMotor,
+    HybridMotor,
+    LiquidMotor,
+    MonteCarlo,
+    Rocket,
+    SolidMotor,
+)
 from rocketpy.simulation.flight_data_exporter import FlightDataExporter
 from rocketpy.stochastic import (
     StochasticAirBrakes,
@@ -87,7 +97,7 @@ class FlightSimulation:
     rocket: Rocket
     flight: Flight
     environment: Environment
-    motor: SolidMotor
+    motor: GenericMotor
     airbrake_objects: list[AirBrakes]
     stochastic_environment: StochasticEnvironment
     stochastic_motor: StochasticSolidMotor
