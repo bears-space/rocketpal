@@ -16,13 +16,10 @@ class MotorConfig(LibraryEntry):
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
             [
-                ("motor_type", str),
+                ("motor_type", MotorType),
             ]
         )
         super().__init__(data)
-
-    def get_motor_type(self) -> MotorType:
-        return MotorType(self.motor_type)  # type: ignore
 
     @classmethod
     def new_default(cls, id: str) -> LibraryEntry:

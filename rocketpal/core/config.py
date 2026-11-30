@@ -30,7 +30,7 @@ class Config:
         Parameters
         ----------
         new_field_links : list[tuple[str, type]]
-            The new field links to add.
+            The new field links to add. Note this also supports StrEnum as a type.
         """
         existing_field_links = getattr(self, "field_links", None)
         if existing_field_links is None:

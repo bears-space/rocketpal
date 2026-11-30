@@ -7,6 +7,7 @@ from rocketpal.parsers.solid_motor_config import SolidMotorConfig
 def test_serialize():
     serialized = {
         "id": "example",
+        "motor_type": "solid",
         "engine_filename": "Cesaroni_6800M3700-P.eng",
         "dry_mass": 2.760,
         "dry_inertia": [0.0, 0.0, 0.0],

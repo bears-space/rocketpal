@@ -29,10 +29,9 @@ class SolidMotorConfig(MotorConfig):
         super().__init__(data)
 
         # Sanity check
-        motor_type = self.get_motor_type()
-        if motor_type != MotorType.SOLID:
+        if self.motor_type != MotorType.SOLID:  # type: ignore
             raise ValueError(
-                f"{__class__.__name__} attempted to load with mismatched motor type {motor_type}!"
+                f"{__class__.__name__} attempted to load with mismatched motor type {self.motor_type}!"  # type: ignore
             )
 
         # Calculate grain density in kg/m³

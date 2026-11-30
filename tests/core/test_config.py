@@ -1,6 +1,8 @@
 # Copyright (C) 2023-2026  BEARS e.V. and contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+from enum import StrEnum
+
 from rocketpal.core.config import Config
 
 
@@ -74,6 +76,45 @@ def test_init__wrong_type_field_raises_error():
     except ValueError, TypeError:
         # The error message includes the original conversion error
         pass  # This test just verifies the code handles bad input gracefully
+
+
+def test_init__enum_field():
+    """Test that enum field validation works in init."""
+
+    class FruitType(StrEnum):
+        APPLE = "apple"
+        ORANGE = "orange"
+        BANANA = "banana"
+
+    class EnumFieldConfig(Config):
+        field_links = [("fruit", FruitType)]
+
+    # Valid enum value should work
+    config = EnumFieldConfig({"fruit": "apple"})
+    assert config.fruit == FruitType.APPLE  # type: ignore
+
+    # Invalid string should raise ValueError
+    try:
+        config = EnumFieldConfig({"fruit": "invalid"})
+        assert False, "Should have raised ValueError for invalid enum value"
+    except ValueError as e:
+        assert str(e)  # Error message is non-empty
+
+
+def test_serialize__enum_field():
+    """Test that serialization works correctly with enum fields."""
+
+    class FruitType(StrEnum):
+        APPLE = "apple"
+        ORANGE = "orange"
+        BANANA = "banana"
+
+    class EnumFieldConfig(Config):
+        field_links = [("fruit", FruitType)]
+
+    config = EnumFieldConfig({"fruit": "orange"})
+    serialized = config.serialize()
+    assert serialized == {"fruit": "orange"}
 
 
 def test_serialize__multiple_fields():
