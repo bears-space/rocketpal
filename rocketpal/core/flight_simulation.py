@@ -44,12 +44,11 @@ from rocketpal.hacks.matplotlib_hacks import (
 from rocketpal.parsers.airbrake_config import AirbrakeConfig
 from rocketpal.parsers.fins_config import FinsConfig
 from rocketpal.parsers.location_config import LocationConfig
-from rocketpal.parsers.motor_config import MotorType
+from rocketpal.parsers.motor_config import MotorConfig, MotorType
 from rocketpal.parsers.nosecone_config import NoseconeConfig
 from rocketpal.parsers.parachute_config import ParachuteConfig
 from rocketpal.parsers.rail_button_config import RailButtonConfig
 from rocketpal.parsers.simulation_config import SimulationConfig
-from rocketpal.parsers.solid_motor_config import SolidMotorConfig
 from rocketpal.parsers.weather_config import WeatherConfig
 from rocketpal.utilities.config_calc import calculate_center_of_mass
 
@@ -108,7 +107,7 @@ class FlightSimulation:
         config: SimulationConfig,
         output_folder: Path,
         motor_file_path: Path,
-        motor_config: SolidMotorConfig,
+        motor_config: MotorConfig,
         parachutes: list[ParachuteConfig],
         airbrakes: list[AirbrakeConfig],
         rail_button_config: RailButtonConfig,
@@ -119,9 +118,6 @@ class FlightSimulation:
         launch_location: LocationConfig,
         weather_config: WeatherConfig,
     ) -> None:
-        # TODO add to configs instead of hardcoding
-        motor_type = MotorType.SOLID
-
         # Store configs / folders
         self.config = config
         self.output_folder = output_folder
@@ -172,7 +168,7 @@ class FlightSimulation:
                 )
 
         # Setup motor
-        match motor_type:
+        match motor_config.motor_type:  # type: ignore
             case MotorType.SOLID:
                 self.motor = SolidMotor(
                     thrust_source=str(motor_file_path),
@@ -180,14 +176,14 @@ class FlightSimulation:
                     dry_inertia=motor_config.dry_inertia,  # type: ignore
                     nozzle_radius=motor_config.nozzle_radius,  # type: ignore
                     grain_number=motor_config.grain_number,  # type: ignore
-                    grain_density=motor_config.grain_density,
+                    grain_density=motor_config.grain_density,  # type: ignore
                     grain_outer_radius=motor_config.grain_outer_radius,  # type: ignore
                     grain_initial_inner_radius=motor_config.grain_initial_inner_radius,  # type: ignore
                     grain_initial_height=motor_config.grain_initial_height,  # type: ignore
                     grain_separation=motor_config.grain_separation,  # type: ignore
-                    grains_center_of_mass_position=motor_config.grains_center_of_mass_position,
-                    center_of_dry_mass_position=motor_config.center_of_dry_mass_position,
-                    nozzle_position=motor_config.nozzle_position,
+                    grains_center_of_mass_position=motor_config.grains_center_of_mass_position,  # type: ignore
+                    center_of_dry_mass_position=motor_config.center_of_dry_mass_position,  # type: ignore
+                    nozzle_position=motor_config.nozzle_position,  # type: ignore
                     burn_time=motor_config.burn_time,  # type: ignore
                     throat_radius=motor_config.throat_radius,  # type: ignore
                     coordinate_system_orientation="nozzle_to_combustion_chamber",
@@ -195,11 +191,11 @@ class FlightSimulation:
                 if config.enable_monte_carlo_simulation:  # type: ignore
                     self.stochastic_motor = StochasticSolidMotor(
                         solid_motor=self.motor,
-                        total_impulse=motor_config.total_impulse_standard_deviation_factor
+                        total_impulse=motor_config.total_impulse_standard_deviation_factor  # type: ignore
                         * self.motor.total_impulse,
                     )
             case _:
-                raise ValueError(f"Unsupported motor type {motor_type}!")
+                raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 
         # Create rocket
         rocket_mass_without_motor: float
@@ -261,7 +257,7 @@ class FlightSimulation:
             f"FlightSimulation: ROCKET COM WITHOUT MOTOR is {(0.0, 0.0, float(center_of_mass_without_motor))}"
         )
         motor_part: Part
-        match motor_type:
+        match motor_config.motor_type:  # type: ignore
             case MotorType.SOLID:
                 motor_part = Part(
                     name="motor",
@@ -270,7 +266,7 @@ class FlightSimulation:
                     + motor_config.center_of_dry_mass_position,  # type: ignore
                 )
             case _:
-                raise ValueError(f"Unsupported motor type {motor_type}!")
+                raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 
         center_of_mass = tuple(
             float(component)
@@ -288,13 +284,13 @@ class FlightSimulation:
         logger.info(f"FlightSimulation: ROCKET COM WITH MOTOR is {center_of_mass}")
 
         # Add motor to rocket
-        match motor_type:
+        match motor_config.motor_type:  # type: ignore
             case MotorType.SOLID:
                 self.rocket.add_motor(self.motor, position=self.config.motor_position)  # type: ignore
                 if config.enable_monte_carlo_simulation:  # type: ignore
                     self.stochastic_rocket.add_motor(self.stochastic_motor)
             case _:
-                raise ValueError(f"Unsupported motor type {motor_type}!")
+                raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 
         # Add rail guides
         self.rocket.set_rail_buttons(
