@@ -4,7 +4,6 @@
 import logging
 import math
 import sys
-from enum import IntEnum
 from functools import partial
 from pathlib import Path
 
@@ -45,6 +44,7 @@ from rocketpal.hacks.matplotlib_hacks import (
 from rocketpal.parsers.airbrake_config import AirbrakeConfig
 from rocketpal.parsers.fins_config import FinsConfig
 from rocketpal.parsers.location_config import LocationConfig
+from rocketpal.parsers.motor_config import MotorType
 from rocketpal.parsers.nosecone_config import NoseconeConfig
 from rocketpal.parsers.parachute_config import ParachuteConfig
 from rocketpal.parsers.rail_button_config import RailButtonConfig
@@ -54,12 +54,6 @@ from rocketpal.parsers.weather_config import WeatherConfig
 from rocketpal.utilities.config_calc import calculate_center_of_mass
 
 logger = logging.getLogger(__name__)
-
-
-class MotorType(IntEnum):
-    SOLID = 1
-    HYBRID = 2
-    LIQUID = 3
 
 
 def wind_speed_and_direction_to_east_and_north(

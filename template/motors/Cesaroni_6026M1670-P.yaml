@@ -1,4 +1,5 @@
 id: Cesaroni_6026M1670-P
+motor_type: solid
 engine_filename: Cesaroni_6026M1670-P.eng
 dry_mass: 3.101
 dry_inertia: [0,0,0]

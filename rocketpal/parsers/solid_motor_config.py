@@ -2,10 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 from rocketpal.core.library_entry import LibraryEntry
+from rocketpal.parsers.motor_config import MotorConfig, MotorType
 from rocketpal.utilities.config_calc import grainCom, grainDensity
 
 
-class SolidMotorConfig(LibraryEntry):
+class SolidMotorConfig(MotorConfig):
     # Propellant parameters
     prop_mass: float  # in kg
 
@@ -38,6 +39,13 @@ class SolidMotorConfig(LibraryEntry):
         )
         super().__init__(data)
 
+        # Sanity check
+        motor_type = self.get_motor_type()
+        if motor_type != MotorType.SOLID:
+            raise ValueError(
+                f"{__class__.__name__} attempted to load with mismatched motor type {motor_type}!"
+            )
+
         # Calculate grain density
         self.grain_density = grainDensity(
             self.prop_mass,  # type: ignore
@@ -60,6 +68,7 @@ class SolidMotorConfig(LibraryEntry):
         return SolidMotorConfig(
             {
                 "id": id,
+                "motor_type": "solid",
                 "engine_filename": "Cesaroni_6800M3700-P.eng",
                 "dry_mass": 2.760,
                 "dry_inertia": [0.0, 0.0, 0.0],
