@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from rocketpal.core.library import Library
 from rocketpal.core.library_entry import LibraryEntry
+from rocketpal.parsers.hybrid_motor_config import HybridMotorConfig
 from rocketpal.parsers.motor_config import MotorConfig, MotorType
 from rocketpal.parsers.solid_motor_config import SolidMotorConfig
 
@@ -16,6 +17,8 @@ class MotorLibrary(Library):
         match motor_config.motor_type:  # type: ignore
             case MotorType.SOLID:
                 return SolidMotorConfig(data)
+            case MotorType.HYBRID:
+                return HybridMotorConfig(data)
             case _:
                 raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 

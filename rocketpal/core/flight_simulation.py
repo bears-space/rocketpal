@@ -240,12 +240,12 @@ class FlightSimulation:
                 )
 
                 if config.enable_monte_carlo_simulation:  # type: ignore
-                    # TODO if RocketPy introduces a StochasticHybridMotor class, reinstall
-                    self.stochastic_motor = StochasticGenericMotor(
-                        generic_motor=self.motor,
-                        total_impulse=motor_config.total_impulse_standard_deviation_factor  # type: ignore
-                        * self.motor.total_impulse,
+                    # TODO if RocketPy introduces a StochasticHybridMotor class, implement this
+                    logger.error(
+                        "FlightSimulation: Monte Carlo simulation not supported for Hybrid motors! Quitting..."
                     )
+                    sys.exit(1)
+
             case _:
                 raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 
@@ -320,7 +320,16 @@ class FlightSimulation:
             case MotorType.HYBRID:
                 # TODO create virtual part of hybrid motor for center of mass calculation
                 logger.warning(
-                    f"FlightSimulation: TODO rocket center of mass calculation doesn't consider hybrid motor yet! (missing implementation)"
+                    "FlightSimulation: TODO rocket center of mass calculation doesn't consider oxidizer COM yet! (missing implementation)"
+                )
+                motor_part = Part(
+                    name="motor",
+                    mass=motor_config.dry_mass
+                    + motor_config.prop_mass
+                    + motor_config.oxidizer_liquid_mass
+                    + motor_config.oxidizer_gas_mass,  # type: ignore
+                    center_of_mass=self.config.motor_position  # type: ignore
+                    + motor_config.center_of_dry_mass_position,  # type: ignore
                 )
             case _:
                 raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
