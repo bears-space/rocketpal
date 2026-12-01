@@ -517,6 +517,36 @@ class FlightSimulation:
         self.motor.plots.thrust(
             filename=str(self.output_folder / "plots" / "rocket" / "motor_thrust.png")
         )
+        self.motor.plots.mass_flow_rate(
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "motor_mass_flow_rate.png"
+            )
+        )
+        self.motor.plots.exhaust_velocity(
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "motor_exhaust_velocity.png"
+            )
+        )
+        self.motor.plots.total_mass(
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "motor_total_mass.png"
+            )
+        )
+        self.motor.plots.propellant_mass(
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "motor_propellant_mass.png"
+            )
+        )
+        self.motor.plots.center_of_mass(
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "motor_center_of_mass.png"
+            )
+        )
+        self.motor.plots.inertia_tensor(
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "motor_inertia_tensor.png"
+            )
+        )
         print("MOTOR INFO END")
 
         # Show graphics about the rocket
