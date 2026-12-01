@@ -324,9 +324,9 @@ class FlightSimulation:
                 )
                 motor_part = Part(
                     name="motor",
-                    mass=motor_config.dry_mass
-                    + motor_config.prop_mass
-                    + motor_config.oxidizer_liquid_mass
+                    mass=motor_config.dry_mass  # type: ignore
+                    + motor_config.prop_mass  # type: ignore
+                    + motor_config.oxidizer_liquid_mass  # type: ignore
                     + motor_config.oxidizer_gas_mass,  # type: ignore
                     center_of_mass=self.config.motor_position  # type: ignore
                     + motor_config.center_of_dry_mass_position,  # type: ignore
