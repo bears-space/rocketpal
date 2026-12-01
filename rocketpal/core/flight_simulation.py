@@ -238,6 +238,14 @@ class FlightSimulation:
                     tank=oxidizer_tank,
                     position=motor_config.oxidizer_tank_position,  # type: ignore
                 )
+
+                if config.enable_monte_carlo_simulation:  # type: ignore
+                    # TODO if RocketPy introduces a StochasticHybridMotor class, reinstall
+                    self.stochastic_motor = StochasticGenericMotor(
+                        generic_motor=self.motor,
+                        total_impulse=motor_config.total_impulse_standard_deviation_factor  # type: ignore
+                        * self.motor.total_impulse,
+                    )
             case _:
                 raise ValueError(f"Unsupported motor type {motor_config.motor_type}!")  # type: ignore
 
