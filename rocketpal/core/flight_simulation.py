@@ -660,10 +660,7 @@ class FlightSimulation:
         )
         self.flight.plots.center_of_pressure(
             filename=str(
-                self.output_folder
-                / "plots"
-                / "results"
-                / "center_of_pressure.png"
+                self.output_folder / "plots" / "results" / "center_of_pressure.png"
             )
         )
         for parachute in self.flight.rocket.parachutes:
@@ -765,7 +762,7 @@ class FlightSimulation:
 
             # Find time to 400m and 300m descent
             found_400m = False
-            for t in range(int(self.flight.apogee_time), int(self.flight.t_final)): # type: ignore
+            for t in range(int(self.flight.apogee_time), int(self.flight.t_final)):  # type: ignore
                 if not found_400m:
                     if self.flight.altitude(t) < 400:  # type: ignore
                         buffer += f"time_to_400m_descent: {t}\n"
