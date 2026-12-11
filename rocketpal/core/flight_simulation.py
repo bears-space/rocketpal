@@ -570,6 +570,16 @@ class FlightSimulation:
         self.rocket.plots.static_margin(
             filename=str(self.output_folder / "plots" / "rocket" / "static_margin.png")
         )
+        self.rocket.thrust_to_weight.plot(
+            lower=0,
+            upper=self.rocket.motor.burn_out_time,
+            filename=str(
+                self.output_folder / "plots" / "rocket" / "thrust_to_weight.png"
+            ),
+        )
+        self.rocket.plots.drag_curves(
+            filename=str(self.output_folder / "plots" / "rocket" / "drag_curves.png")
+        )
         self.rocket.draw(
             filename=str(self.output_folder / "plots" / "rocket" / "rocket.png")
         )
