@@ -6,6 +6,11 @@ from datetime import UTC, datetime
 from rocketpal.core.library_entry import LibraryEntry
 
 
+def current_utc_time() -> str:
+    """Return the current host time as UTC in format 'YYYY-MM-DD_HH-MM-SS'."""
+    return datetime.now(UTC).strftime("%Y-%m-%d_%H-%M-%S")
+
+
 class SimulationConfig(LibraryEntry):
     def __init__(self, data: dict) -> None:
         self.extend_field_links(
@@ -103,7 +108,7 @@ class SimulationConfig(LibraryEntry):
                 "heading": 133,
                 "drag_curve_power_on_file": None,
                 "drag_curve_power_off_file": None,
-                "launch_date_utc": "2025-10-13_08-00-00",  # TODO make this dynamic based on current date
+                "launch_date_utc": current_utc_time(),
                 "mass_without_motor_in_g": 15000,
                 "center_of_mass_in_m": 1.5,
                 "diameter_in_m": 0.1236,
