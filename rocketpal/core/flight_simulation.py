@@ -500,7 +500,6 @@ class FlightSimulation:
                 append=False,
                 include_function_data=False,
                 parallel=self.config.parallel,  # type: ignore
-                n_workers=self.config.n_workers,  # type: ignore
             )
         else:
             logger.info(

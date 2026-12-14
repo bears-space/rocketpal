@@ -28,5 +28,4 @@ power_on_drag_factor_standard_deviation: 0.1
 enable_monte_carlo_simulation: True
 number_of_simulations: 100
 parallel: True
-n_workers: 8
 export_flight_data_time_step_seconds: 0.01

@@ -67,10 +67,6 @@ class SimulationConfig(LibraryEntry):
                     bool,
                 ),
                 (
-                    "n_workers",
-                    int,
-                ),
-                (
                     "export_flight_data_time_step_seconds",
                     float,
                 ),
@@ -122,7 +118,6 @@ class SimulationConfig(LibraryEntry):
                 "enable_monte_carlo_simulation": False,
                 "number_of_simulations": 100,
                 "parallel": True,
-                "n_workers": 8,
                 "export_flight_data_time_step_seconds": 0.01,
                 "inclination_standard_deviation_degrees": 1.0,
                 "heading_standard_deviation_degrees": 2.0,
