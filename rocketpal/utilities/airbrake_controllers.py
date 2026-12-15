@@ -129,7 +129,8 @@ def stupid_full_extension_controller(
     state_history = [State(state, offset=1) for state in state_history_raw]
 
     max_z = 0.0
-    for state in state_history:
+    # NOTE: ignores the most recent history entry due to that sometimes being more recent than the "now" entry
+    for state in state_history[:-1]:
         max_z = max(state.z, max_z)
     was_already_higher_in_the_past = state_now.z < max_z
 
