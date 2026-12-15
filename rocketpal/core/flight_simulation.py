@@ -4,6 +4,7 @@
 import logging
 import math
 import sys
+from collections.abc import Callable
 from functools import partial
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from rocketpy import (
     AirBrakes,
     Environment,
     Flight,
+    Function,
     MonteCarlo,
     Rocket,
 )
@@ -59,6 +61,15 @@ from rocketpal.parsers.weather_config import WeatherConfig
 from rocketpal.utilities.config_calc import calculate_center_of_mass
 
 logger = logging.getLogger(__name__)
+
+
+def _make_airbrake_drag_curve_function(
+    drag_curve: Function,
+) -> Callable[[float, float], float]:
+    def drag_coefficient(deployment_level: float, mach: float) -> float:
+        return drag_curve(deployment_level, mach)  # type: ignore
+
+    return drag_coefficient
 
 
 def wind_speed_and_direction_to_east_and_north(
@@ -418,6 +429,7 @@ class FlightSimulation:
         # Add airbrakes
         self.airbrake_objects: list[AirBrakes] = []
         self.stochastic_airbrakes: list[StochasticAirBrakes] = []
+        self.airbrake_mach_maxima: list[float] = []
         for airbrake in airbrakes:
             # Create an airbrake controller function where the environment is pre-filled
             airbrake_controller_function = partial(
@@ -425,10 +437,17 @@ class FlightSimulation:
                 self.environment,
                 self.rocket,
             )
+            drag_curve = Function(
+                str(airbrake.drag_curve_filepath),
+                inputs=["Deployment Level", "Mach"],
+                outputs="Drag Coefficient",
+                interpolation="rbf",
+            )
+            self.airbrake_mach_maxima.append(float(drag_curve.y_array.max()))
 
             # Actually add the controller function
             airbrake_object, controller = self.rocket.add_air_brakes(
-                drag_coefficient_curve=str(airbrake.drag_curve_filepath),
+                drag_coefficient_curve=_make_airbrake_drag_curve_function(drag_curve),
                 controller_function=airbrake_controller_function,
                 sampling_rate=airbrake.sampling_rate_hz,  # type: ignore
                 clamp=True,
@@ -584,14 +603,16 @@ class FlightSimulation:
         )
 
         # Show graphics about the airbrakes
-        for airbrake in self.airbrake_objects:
-            airbrake.drag_coefficient(
+        for airbrake, max_mach in zip(self.airbrake_objects, self.airbrake_mach_maxima):
+            airbrake.drag_coefficient.plot_2d(
+                lower=[0.0, 0.0],
+                upper=[1.0, max_mach],
                 filename=str(
                     self.output_folder
                     / "plots"
                     / "rocket"
                     / f"airbrake_{airbrake.name}_drag_coefficient_curve.png"
-                )
+                ),
             )
 
     def show_results(self) -> None:
