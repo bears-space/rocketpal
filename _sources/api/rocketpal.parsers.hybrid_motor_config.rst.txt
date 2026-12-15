@@ -1,0 +1,7 @@
+rocketpal.parsers.hybrid\_motor\_config module
+==============================================
+
+.. automodule:: rocketpal.parsers.hybrid_motor_config
+   :members:
+   :show-inheritance:
+   :undoc-members:
