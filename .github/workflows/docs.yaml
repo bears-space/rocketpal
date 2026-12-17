@@ -61,5 +61,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: docs-html
-          force_orphan: true
+          force_orphan: false
           enable_jekyll: false
