@@ -51,9 +51,27 @@ rocketpal = "rocketpal.__main__:cli"
 dev = [
     "pre-commit>=4.5.1",
     "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
     "ruff>=0.16.0",
 ]
 docs = [
     "furo>=2024.8.6",
     "sphinx>=8.1.3",
 ]
+
+[tool.coverage.run]
+branch = true
+source = ["rocketpal"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "def __str__",
+    "def __repr__",
+    "^\\s*pass$",
+]
+
+[tool.pytest.ini_options]
+addopts = "--cov=rocketpal --cov-report=term-missing"
