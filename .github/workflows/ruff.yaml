@@ -21,13 +21,13 @@ jobs:
           echo "version=${version}" >> $GITHUB_OUTPUT
 
       - name: Check Ruff Linting
-        uses: astral-sh/ruff-action@v3
+        uses: astral-sh/ruff-action@v4
         with:
           version: ${{ steps.get-version.outputs.version }}
           args: "check --select I"
 
       - name: Check Ruff Formatting
-        uses: astral-sh/ruff-action@v3
+        uses: astral-sh/ruff-action@v4
         with:
           version: ${{ steps.get-version.outputs.version }}
           args: "format --check --diff"
